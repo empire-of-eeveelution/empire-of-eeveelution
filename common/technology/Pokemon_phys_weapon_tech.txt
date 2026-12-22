@@ -135,14 +135,18 @@ tech_EOE_thunder_bolt = {
 	tier = 7
 	category = { particles }
 	ai_update_type = military	
-	weight = 0
+	weight = 15
 	potential = {
-		has_country_flag = EOE_tech7_9
 		owner_main_species = {
-			OR = {
-				has_trait = trait_EOE_Inheritors 
-				has_trait = trait_EOE_Inheritors_exclusion
-			}	
+			is_species_class = Eeveelutions
+		}
+		OR = {
+			has_tradition = tr_purity_finish
+			has_tradition = tr_cloning_finish
+			has_tradition = tr_mutation_finish
+			has_tradition = tr_genetics_finish
+			has_tradition = tr_psionics_shroud_finish
+			has_tradition = tr_psionics_finish
 		}
 	}
 }
@@ -152,14 +156,18 @@ tech_EOE_aurora_beam = {
 	tier = 7
 	category = { particles }
 	ai_update_type = military	
-	weight = 0
+	weight = 15
 	potential = {
-		has_country_flag = EOE_tech7_8
 		owner_main_species = {
-			OR = {
-				has_trait = trait_EOE_Inheritors 
-				has_trait = trait_EOE_Inheritors_exclusion
-			}	
+			is_species_class = Eeveelutions
+		}
+		OR = {
+			has_tradition = tr_purity_finish
+			has_tradition = tr_cloning_finish
+			has_tradition = tr_mutation_finish
+			has_tradition = tr_genetics_finish
+			has_tradition = tr_psionics_shroud_finish
+			has_tradition = tr_psionics_finish
 		}
 	}
 }
@@ -169,14 +177,18 @@ tech_EOE_swift = {
 	tier = 7
 	category = { field_manipulation }
 	ai_update_type = military	
-	weight = 0
+	weight = 15
 	potential = {
-		has_country_flag = EOE_tech7_7
 		owner_main_species = {
-			OR = {
-				has_trait = trait_EOE_Inheritors 
-				has_trait = trait_EOE_Inheritors_exclusion
-			}	
+			is_species_class = Eeveelutions
+		}
+		OR = {
+			has_tradition = tr_purity_finish
+			has_tradition = tr_cloning_finish
+			has_tradition = tr_mutation_finish
+			has_tradition = tr_genetics_finish
+			has_tradition = tr_psionics_shroud_finish
+			has_tradition = tr_psionics_finish
 		}
 	}
 }
@@ -186,14 +198,18 @@ tech_EOE_fairy_star = {
 	tier = 7
 	category = { field_manipulation }
 	ai_update_type = military	
-	weight = 0
+	weight = 15
 	potential = {
-		has_country_flag = EOE_tech7_6
 		owner_main_species = {
-			OR = {
-				has_trait = trait_EOE_Inheritors 
-				has_trait = trait_EOE_Inheritors_exclusion
-			}	
+			is_species_class = Eeveelutions
+		}
+		OR = {
+			has_tradition = tr_purity_finish
+			has_tradition = tr_cloning_finish
+			has_tradition = tr_mutation_finish
+			has_tradition = tr_genetics_finish
+			has_tradition = tr_psionics_shroud_finish
+			has_tradition = tr_psionics_finish
 		}
 	}
 }
@@ -214,14 +230,18 @@ tech_EOE_nuclear_star = {
 	tier = 9
 	category = { field_manipulation }
 	ai_update_type = military	
-	weight = 0
+	weight = 15
 	potential = {
-		has_country_flag = EOE_tech9_1
 		owner_main_species = {
-			OR = {
-				has_trait = trait_EOE_Inheritors 
-				has_trait = trait_EOE_Inheritors_exclusion
-			}	
+			is_species_class = Eeveelutions
+		}
+		OR = {
+			has_tradition = tr_purity_finish
+			has_tradition = tr_cloning_finish
+			has_tradition = tr_mutation_finish
+			has_tradition = tr_genetics_finish
+			has_tradition = tr_psionics_shroud_finish
+			has_tradition = tr_psionics_finish
 		}
 	}
 }
@@ -232,14 +252,18 @@ tech_EOE_fairy_beam = {
 	tier = 9
 	category = { particles }
 	ai_update_type = military	
-	weight = 0
+	weight = 15
 	potential = {
-		has_country_flag = EOE_tech9_3
 		owner_main_species = {
-			OR = {
-				has_trait = trait_EOE_Inheritors 
-				has_trait = trait_EOE_Inheritors_exclusion
-			}	
+			is_species_class = Eeveelutions
+		}
+		OR = {
+			has_tradition = tr_purity_finish
+			has_tradition = tr_cloning_finish
+			has_tradition = tr_mutation_finish
+			has_tradition = tr_genetics_finish
+			has_tradition = tr_psionics_shroud_finish
+			has_tradition = tr_psionics_finish
 		}
 	}
 }
@@ -249,14 +273,18 @@ tech_EOE_nuclear_beam = {
 	tier = 9
 	category = { particles }
 	ai_update_type = military	
-	weight = 0
+	weight = 15
 	potential = {
-		has_country_flag = EOE_tech9_4
 		owner_main_species = {
-			OR = {
-				has_trait = trait_EOE_Inheritors 
-				has_trait = trait_EOE_Inheritors_exclusion
-			}	
+			is_species_class = Eeveelutions
+		}
+		OR = {
+			has_tradition = tr_purity_finish
+			has_tradition = tr_cloning_finish
+			has_tradition = tr_mutation_finish
+			has_tradition = tr_genetics_finish
+			has_tradition = tr_psionics_shroud_finish
+			has_tradition = tr_psionics_finish
 		}
 	}
 }
@@ -266,14 +294,18 @@ tech_EOE_evolite = {
 	tier = 9
 	category = { field_manipulation }
 	ai_update_type = military	
-	weight = 0
+	weight = 15
 	potential = {
-		has_country_flag = EOE_tech9_5
 		owner_main_species = {
-			OR = {
-				has_trait = trait_EOE_Inheritors 
-				has_trait = trait_EOE_Inheritors_exclusion
-			}	
+			is_species_class = Eeveelutions
+		}
+		OR = {
+			has_tradition = tr_purity_finish
+			has_tradition = tr_cloning_finish
+			has_tradition = tr_mutation_finish
+			has_tradition = tr_genetics_finish
+			has_tradition = tr_psionics_shroud_finish
+			has_tradition = tr_psionics_finish
 		}
 	}
 }
@@ -283,35 +315,45 @@ tech_EOE_calm_mind = {
 	tier = 7
 	category = { field_manipulation }
 	ai_update_type = military	
-	weight = 0
+	weight = 15
 	potential = {
-		has_country_flag = EOE_tech7_5
 		owner_main_species = {
-			OR = {
-				has_trait = trait_EOE_Inheritors 
-				has_trait = trait_EOE_Inheritors_exclusion
-			}	
+			is_species_class = Eeveelutions
+		}
+		OR = {
+			has_tradition = tr_purity_finish
+			has_tradition = tr_cloning_finish
+			has_tradition = tr_mutation_finish
+			has_tradition = tr_genetics_finish
+			has_tradition = tr_psionics_shroud_finish
+			has_tradition = tr_psionics_finish
 		}
 	}
 }
 
 #1类 力场 暂时不能刷出
+# 光布贴心地解禁了
 tech_EOE_detect = {
 	area = physics
 	cost = @EOE_tier6cost1
 	tier = 6
 	category = { field_manipulation }
 	ai_update_type = military	
-	weight = 0
+	weight = 15
 	prerequisites = {
 		tech_EOE_Mew_armor
 	}
 	potential = {
 		owner_main_species = {
-			OR = {
-				has_trait = trait_EOE_Inheritors 
-				has_trait = trait_EOE_Inheritors_exclusion
-			}	
+			is_species_class = Eeveelutions
+		}
+		OR = {
+			has_tradition = tr_purity_finish
+			has_tradition = tr_cloning_finish
+			has_tradition = tr_mutation_finish
+			has_tradition = tr_genetics_finish
+			has_tradition = tr_psionics_shroud_finish
+			has_tradition = tr_psionics_finish
 		}
 	}
 }
@@ -321,21 +363,27 @@ tech_EOE_protect = {
 	tier = 6
 	category = { field_manipulation }
 	ai_update_type = military	
-	weight = 0
+	weight = 15
 	prerequisites = {
 		tech_EOE_Mew_armor
 	}
 	potential = {
 		owner_main_species = {
-			OR = {
-				has_trait = trait_EOE_Inheritors 
-				has_trait = trait_EOE_Inheritors_exclusion
-			}	
+			is_species_class = Eeveelutions
+		}
+		OR = {
+			has_tradition = tr_purity_finish
+			has_tradition = tr_cloning_finish
+			has_tradition = tr_mutation_finish
+			has_tradition = tr_genetics_finish
+			has_tradition = tr_psionics_shroud_finish
+			has_tradition = tr_psionics_finish
 		}
 	}
 }
 
 #3类 或许是核子限定
+# 光布又解禁了
 
 tech_EOE_devastating_drake = {
 	area = physics
@@ -343,16 +391,21 @@ tech_EOE_devastating_drake = {
 	tier = 6
 	category = { particles }
 	ai_update_type = military	
-	weight = 0
+	weight = 15
 	prerequisites = {
 
 	}
 	potential = {
 		owner_main_species = {
-			OR = {
-				has_trait = trait_EOE_Inheritors 
-				has_trait = trait_EOE_Inheritors_exclusion
-			}	
+			is_species_class = Eeveelutions
+		}
+		OR = {
+			has_tradition = tr_purity_finish
+			has_tradition = tr_cloning_finish
+			has_tradition = tr_mutation_finish
+			has_tradition = tr_genetics_finish
+			has_tradition = tr_psionics_shroud_finish
+			has_tradition = tr_psionics_finish
 		}
 	}
 }
@@ -363,16 +416,21 @@ tech_EOE_dragon_energy = {
 	tier = 6
 	category = { particles }
 	ai_update_type = military	
-	weight = 0
+	weight = 15
 	prerequisites = {
 
 	}
 	potential = {
 		owner_main_species = {
-			OR = {
-				has_trait = trait_EOE_Inheritors 
-				has_trait = trait_EOE_Inheritors_exclusion
-			}	
+			is_species_class = Eeveelutions
+		}
+		OR = {
+			has_tradition = tr_purity_finish
+			has_tradition = tr_cloning_finish
+			has_tradition = tr_mutation_finish
+			has_tradition = tr_genetics_finish
+			has_tradition = tr_psionics_shroud_finish
+			has_tradition = tr_psionics_finish
 		}
 	}
 }
@@ -382,16 +440,21 @@ tech_EOE_dynamax_cannon = {
 	tier = 6
 	category = { particles }
 	ai_update_type = military	
-	weight = 0
+	weight = 15
 	prerequisites = {
 
 	}
 	potential = {
 		owner_main_species = {
-			OR = {
-				has_trait = trait_EOE_Inheritors 
-				has_trait = trait_EOE_Inheritors_exclusion
-			}	
+			is_species_class = Eeveelutions
+		}
+		OR = {
+			has_tradition = tr_purity_finish
+			has_tradition = tr_cloning_finish
+			has_tradition = tr_mutation_finish
+			has_tradition = tr_genetics_finish
+			has_tradition = tr_psionics_shroud_finish
+			has_tradition = tr_psionics_finish
 		}
 	}
 }
@@ -402,16 +465,21 @@ tech_EOE_inferno_overdrive = {
 	tier = 6
 	category = { particles }
 	ai_update_type = military	
-	weight = 0
+	weight = 15
 	prerequisites = {
 
 	}
 	potential = {
 		owner_main_species = {
-			OR = {
-				has_trait = trait_EOE_Inheritors 
-				has_trait = trait_EOE_Inheritors_exclusion
-			}	
+			is_species_class = Eeveelutions
+		}
+		OR = {
+			has_tradition = tr_purity_finish
+			has_tradition = tr_cloning_finish
+			has_tradition = tr_mutation_finish
+			has_tradition = tr_genetics_finish
+			has_tradition = tr_psionics_shroud_finish
+			has_tradition = tr_psionics_finish
 		}
 	}
 }
