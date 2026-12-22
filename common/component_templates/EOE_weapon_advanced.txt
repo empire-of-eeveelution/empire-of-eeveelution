@@ -111,26 +111,26 @@ weapon_component_template = {
 	component_set = "EOE_bullet_seed"
 	projectile_gfx = "mass_driver_s"
 	tags = { weapon_type_kinetic }
-	ai_tags = { weapon_role_anti_armor }
+	ai_tags = { weapon_role_anti_shield }
 	ai_tag_weight = 2
 	#upgrades_to = EOE_tempest_2 
 	damage = {
-		min = 3
-		max = 7.5
+		min = 10
+		max = 19
 	}
 	windup = {
 		min = 1
 		max = 3
 	}
-	total_fire_time = 4
-	range = 67
+	total_fire_time = 6
+	range = 50
 	accuracy = 0.9
 	tracking = 0
 	hull_damage = 1
-	shield_damage = 0.75
-	armor_damage = 1.75
+	shield_damage = 1.5
+	armor_damage = 0.25
 	shield_penetration = 0
-	armor_penetration = 0
+	armor_penetration = 0.2
 	resources = {
 		category = pokemon_ships
 		cost = {
@@ -155,12 +155,12 @@ weapon_component_template = {
 	
 	icon = "GFX_EOE_razor_leaf"
 	icon_frame = 1
-	power = -38
+	power = -40
 	prerequisites = { "tech_EOE_razor_leaf" }
 	component_set = "EOE_razor_leaf"
 	projectile_gfx = "mass_driver_m"
 	tags = { weapon_type_kinetic }
-	ai_tags = { weapon_role_anti_hull }
+	ai_tags = { weapon_role_anti_shield }
 	ai_tag_weight = 2
 	#upgrades_to = EOE_tempest_2 
 	damage = {
@@ -169,16 +169,16 @@ weapon_component_template = {
 	}
 	windup = {
 		min = 2
-		max = 6
+		max = 4
 	}
 	total_fire_time = 8
-	range = 88
-	accuracy = 0.9
-	tracking = 0.3
-	hull_damage = 1.5
-	shield_damage = 0.75
-	armor_damage = 0.75
-	shield_penetration = 1
+	range = 100
+	accuracy = 0.5
+	tracking = 0.9
+	hull_damage = 1
+	shield_damage = 1.5
+	armor_damage = 0.5
+	shield_penetration = 0
 	armor_penetration = 0
 	resources = {
 		category = pokemon_ships
@@ -213,20 +213,20 @@ weapon_component_template = {
 	ai_tag_weight = 2
 	#upgrades_to = EOE_tempest_2 
 	damage = {
-		min = 114
-		max = 514
+		min = 500
+		max = 1200
 	}
 	windup = {
-		min = 19
-		max = 23
+		min = 30
+		max = 50
 	}
-	total_fire_time = 75
-	range = 110
+	total_fire_time = 120
+	range = 120
 	accuracy = 0.95
 	tracking = 0
 	hull_damage = 1
-	shield_damage = 0.75
-	armor_damage = 1.75
+	shield_damage = 1.75
+	armor_damage = 1.25
 	shield_penetration = 0
 	armor_penetration = 0
 	resources = {
@@ -239,6 +239,17 @@ weapon_component_template = {
 			energy = @l7_EOE_upkeep_energy
 			food = @l7_EOE_upkeep_food
 		}
+	}
+	on_hit = {
+		hidden_effect = {
+			from = {
+				if = {
+					limit = { has_hp_percentage >= 0.6 }
+				}
+				repair_amount = -100
+			}
+		}
+		custom_tooltip = double_edge_effect
 	}
 
 	ai_weight = {
@@ -262,17 +273,17 @@ weapon_component_template = {
 	ai_tag_weight = 2
 	#upgrades_to = EOE_tempest_2 
 	damage = {
-		min = 191
-		max = 9180
+		min = 2000
+		max = 3500
 	}
 	windup = {
-		min = 114
-		max = 514
+		min = 80
+		max = 130
 	}
-	total_fire_time = 75
-	range = 133
-	accuracy = 0.95
-	tracking = 0.3
+	total_fire_time = 100
+	range = 150
+	accuracy = 0.9
+	tracking = 0.2
 	hull_damage = 1.5
 	shield_damage = 0.75
 	armor_damage = 2
@@ -288,6 +299,27 @@ weapon_component_template = {
 			energy = @xl7_EOE_upkeep_energy
 			food = @xl7_EOE_upkeep_food
 		}
+	}
+	on_hit = {
+		hidden_effect = {
+			from = {
+				if = {
+					limit = { has_hp_percentage >= 0.6 }
+				}
+				repair_amount = -300
+			}
+			if = {
+				limit = { has_shield_percentage <= 0.5 }
+				add_modifier = { 
+					modifier = flare_blitz_on_hit
+					days = 10 
+				}
+			}
+		}
+		custom_tooltip = flare_blitz_effect
+	}
+	modifier = {
+		ship_armor_mult = -0.2
 	}
 
 	ai_weight = {
@@ -311,22 +343,25 @@ weapon_component_template = {
 	ai_tag_weight = 2
 	#upgrades_to = EOE_tempest_2 
 	damage = {
-		min = 11
-		max = 45
+		min = 17
+		max = 40
 	}
 	windup = {
-		min = 28
-		max = 46
+		min = 14
+		max = 27
 	}
-	total_fire_time = 14
+	total_fire_time = 50
 	range = 50
 	accuracy = 1
-	tracking = 0
+	tracking = 0.7
 	hull_damage = 1
 	shield_damage = 1
 	armor_damage = 1
-	shield_penetration = 1
-	armor_penetration = 1
+	shield_penetration = 1.15
+	armor_penetration = 1.15
+	chain_damage = { min = 14   max = 37 }
+	chain_range = 8
+	chain_count = 2
 	resources = {
 		category = pokemon_ships
 		cost = {
@@ -351,7 +386,7 @@ weapon_component_template = {
 	
 	icon = "GFX_EOE_aurora_beam"
 	icon_frame = 1
-	power = -38
+	power = -40
 	prerequisites = { "tech_EOE_aurora_beam" }
 	component_set = "EOE_aurora_beam"
 	projectile_gfx = "blue_laser_m"
@@ -361,21 +396,38 @@ weapon_component_template = {
 	#upgrades_to = EOE_tempest_2 
 	damage = {
 		min = 32
-		max = 210
+		max = 180
 	}
 	windup = {
-		min = 19
+		min = 23
 		max = 55
 	}
-	total_fire_time = 24
-	range = 50
-	accuracy = 1
-	tracking = 0.1
+	total_fire_time = 30
+	range = 60
+	accuracy = 0.9
+	tracking = 0.5
 	hull_damage = 1
 	shield_damage = 1.5
 	armor_damage = 0.75
 	shield_penetration = 0
 	armor_penetration = 0
+	on_hit = {
+		hidden_effect = {
+			if = {
+				limit = {
+					has_armor_percentage <= 0.5
+				}
+				add_modifier = {
+					modifier = aurora_beam_on_hit
+					days = 3
+				}
+			}
+		}
+		custom_tooltip = aurora_beam_effect
+	}
+	modifier = {
+		ship_armor_add = -50
+	}
 	resources = {
 		category = pokemon_ships
 		cost = {
@@ -409,17 +461,17 @@ weapon_component_template = {
 	ai_tag_weight = 2
 	#upgrades_to = EOE_tempest_2 
 	damage = {
-		min = 114
-		max = 514
+		min = 200
+		max = 500
 	}
 	windup = {
-		min = 15
-		max = 27
+		min = 27
+		max = 40
 	}
-	total_fire_time = 88
+	total_fire_time = 100
 	range = 120
-	accuracy = 1
-	tracking = 0.8
+	accuracy = 0.8
+	tracking = 1
 	hull_damage = 1
 	shield_damage = 1
 	armor_damage = 0.75
@@ -458,22 +510,25 @@ weapon_component_template = {
 	ai_tag_weight = 2
 	#upgrades_to = EOE_tempest_2 
 	damage = {
-		min = 810
-		max = 1686.3
+		min = 1600
+		max = 3500
 	}
 	windup = {
-		min = 15
-		max = 27
+		min = 30
+		max = 50
 	}
-	total_fire_time = 88
-	range = 175
-	accuracy = 1
-	tracking = 0.5
+	total_fire_time = 120
+	range = 180
+	accuracy = 0.5
+	tracking = 1
 	hull_damage = 1.5
 	shield_damage = 1.5
 	armor_damage = 0.75
 	shield_penetration = 0
 	armor_penetration = 0
+	chain_damage = { min = 300   max = 800 }
+	chain_range = 50
+	chain_count = 5
 	resources = {
 		category = pokemon_ships
 		cost = {
@@ -556,13 +611,13 @@ weapon_component_template = {
 	ai_tag_weight = 2
 	#upgrades_to = EOE_tempest_2 
 	damage = {
-		min = 11
-		max = 45
+		min = 10
+		max = 40
 	}
 	windup = {
 		min = 13
 		max = 18
-		}
+	}
 	total_fire_time = 14
 	range = 50
 	accuracy = 0.95
@@ -605,14 +660,14 @@ weapon_component_template = {
 	ai_tag_weight = 2
 	#upgrades_to = EOE_tempest_2 
 	damage = {
-		min = 114
-		max = 514
+		min = 100
+		max = 380
 	}
 	windup = {
-		min = 45
-		max = 114
+		min = 40
+		max = 50
 	}
-	total_fire_time = 81
+	total_fire_time = 80
 	range = 90
 	accuracy = 0.95
 	tracking = 0
@@ -654,22 +709,34 @@ weapon_component_template = {
 	ai_tag_weight = 2
 	#upgrades_to = EOE_tempest_2 
 	damage = {
-		min = 119
-		max = 819
+		min = 120
+		max = 600
 	}
 	windup = {
 		min = 15
 		max = 27
 	}
-	total_fire_time = 88
+	total_fire_time = 80
 	range = 150
-	accuracy = 0.95
-	tracking = 0.85
+	accuracy = 0.7
+	tracking = 1
 	hull_damage = 1
 	shield_damage = 1
 	armor_damage = 1.25
 	shield_penetration = 1
 	armor_penetration = 0
+	on_hit = {
+		hidden_effect = {
+			add_modifier = {
+				modifier = nuclear_star_on_hit
+				days = 180
+			}
+		}
+		custom_tooltip = nuclear_star_effect
+	}
+	modifier = {
+		ships_upkeep_mult = 0.05
+	}
 	resources = {
 		category = pokemon_ships
 		cost = {
@@ -703,22 +770,25 @@ weapon_component_template = {
 	ai_tag_weight = 2
 	#upgrades_to = EOE_tempest_2 
 	damage = {
-		min = 7159
+		min = 5000
 		max = 10000
 	}
 	windup = {
-		min = 212
-		max = 623
+		min = 250
+		max = 750
 	}
-	total_fire_time = 102
+	total_fire_time = 250
 	range = 200
 	accuracy = 0.9
-	tracking = 0
+	tracking = 0.1
 	hull_damage = 1
 	shield_damage = 1.75
 	armor_damage = 0.75
 	shield_penetration = 0
 	armor_penetration = 0
+	size_damage_factor = 0.01
+	collateral_damage = { min = 2500   max = 5000 }
+	collateral_range = 20
 	resources = {
 		category = pokemon_ships
 		cost = {
@@ -752,22 +822,29 @@ weapon_component_template = {
 	ai_tag_weight = 2
 	#upgrades_to = EOE_tempest_2 
 	damage = {
-		min = 11451
-		max = 51411
+		min = 20000
+		max = 50000
 	}
 	windup = {
-		min = 212
-		max = 623
+		min = 500
+		max = 1000
 	}
-	total_fire_time = 102
+	total_fire_time = 850
 	range = 250
-	accuracy = 0.95
-	tracking = 0
+	accuracy = 0.85
+	tracking = 0.1
 	hull_damage = 1
 	shield_damage = 1.25
 	armor_damage = 1.25
 	shield_penetration = 0
 	armor_penetration = 0
+	size_damage_factor = 0.01
+	collateral_damage = { min = 10000   max = 20000 }
+	collateral_range = 30
+	modifier = {
+		ships_upkeep_mult = 0.5
+		ships_energy_upkeep_mult = 1
+	}
 	resources = {
 		category = pokemon_ships
 		cost = {
@@ -787,27 +864,34 @@ weapon_component_template = {
 
 utility_component_template = {
 	key = "EOE_calm_mind"
-	size = small
+	size = aux
 	icon = "GFX_EOE_calm_mind"
 	icon_frame = 1
 	prerequisites = { "tech_EOE_calm_mind" }
 	component_set = "EOE_calm_mind"
+	ship_limit = 1
 	ship_modifier = {
 		ship_shield_mult = 0.25
 		weapon_type_energy_weapon_damage_mult = 0.15
 	}
-	
 }
 utility_component_template = {
 	key = "EOE_evolite"
-	size = small
+	size = aux
 	icon = "GFX_EOE_evolite"
 	icon_frame = 1
 	prerequisites = { "tech_EOE_evolite" }
 	component_set = "EOE_evolite"
+	ship_limit = 1
+	potential = {
+		OR = {
+			is_ship_size = corvette
+			is_ship_size = frigate
+			is_ship_size = destroyer
+		}
+	}
 	ship_modifier = {
 		ship_shield_mult = 0.5
 		ship_armor_mult = 0.5
 	}
-	
 }
