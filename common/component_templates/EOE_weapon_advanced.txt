@@ -426,7 +426,7 @@ weapon_component_template = {
 		custom_tooltip = aurora_beam_effect
 	}
 	modifier = {
-		ship_armor_add = -50
+		ship_armor_mult = -0.02
 	}
 	resources = {
 		category = pokemon_ships
