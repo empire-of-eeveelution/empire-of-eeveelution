@@ -3,13 +3,13 @@ EEVEELUTION = {
 	category = "Eeveelution"
 	randomized = yes
 	alias = "Eeveelution"
-  ship_names = {
+	ship_names = {
 
 	# generic = {
 	# 	"Eevee" "Vaporeon" "Jolteon" "Flareon" "Espeon" "Umbreon" "Leafeon" "Glaceon" "Sylveon"
 	# }
     corvette = {
-    "Pidgey" "Spearow" "Zubat" "Hoothoot" "Ledyba" "Natu" "Starly" "Pidove" "Woobat" "Archen" "Fletchling" "pikipek" "Horsea" "Staryu" "Chinchou" "Carvanha" "Barboach" "Dratini" "Vibrava" "Deino" "Weedle" "Gastly"
+    "Pidgey" "Spearow" "Zubat" "Hoothoot" "Ledyba" "Natu" "Starly" "Pidove" "Woobat" "Archen" "Fletchling" "Pikipek" "Horsea" "Staryu" "Chinchou" "Carvanha" "Barboach" "Dratini" "Vibrava" "Deino" "Weedle" "Gastly"
     }
     destroyer = {
     "Rookidee" "Corviknight" "Beedrill" "Doduo"  "Golbat" "Ledian" "Noctowl" "Pidgeotto" "Taillow" "Staravia" "Chatot" "Rotom" "Swoobat" "Ducklett" "Vullaby" "Hawlucha" "Trumbeak" "Wattrel" "Ninjask" "Goldeen" "Finneon" "Lanturn" "Sharpedo" "Venomoth" "Haunter"
