@@ -1,275 +1,492 @@
+# 捉鬼事件链的武器科技奖励
+# 奖励池按“是否已拥有该科技”筛选；池子空了就换成可叠加的“灵能武器校准”修正，保证事件来得晚也不会白给
+# 大奖：直接获得一个9级（升级型）武器科技，没有则给7级，再没有则 +2 层校准
 EOE_battle_big_rewards = {
 	optimize_memory
 	owner = {
-		random_list = {
-			1 = { 
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech9_1
+		if = {
+			limit = {
+				OR = {
+					NOT = { has_technology = tech_EOE_nuclear_star }
+					NOT = { has_technology = tech_EOE_radioactive_acid }
+					NOT = { has_technology = tech_EOE_fairy_beam }
+					NOT = { has_technology = tech_EOE_nuclear_beam }
+					NOT = { has_technology = tech_EOE_evolite }
 				}
-				set_country_flag = EOE_tech9_1
-				add_research_option = tech_EOE_nuclear_star 
-				
 			}
-			1 = { 
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech9_2
+			random_list = {
+				1 = {
+					modifier = {
+						factor = 0
+						has_technology = tech_EOE_nuclear_star
+					}
+					give_technology = { tech = tech_EOE_nuclear_star message = yes }
 				}
-				set_country_flag = EOE_tech9_2
-				add_research_option = tech_EOE_radioactive_acid
-				
-			}
-			1 = { 
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech9_3
+				1 = {
+					modifier = {
+						factor = 0
+						has_technology = tech_EOE_radioactive_acid
+					}
+					give_technology = { tech = tech_EOE_radioactive_acid message = yes }
 				}
-				set_country_flag = EOE_tech9_3
-				add_research_option = tech_EOE_fairy_beam 
-				
-			}
-			1 = { 
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech9_4
+				1 = {
+					modifier = {
+						factor = 0
+						has_technology = tech_EOE_fairy_beam
+					}
+					give_technology = { tech = tech_EOE_fairy_beam message = yes }
 				}
-				set_country_flag = EOE_tech9_4
-				add_research_option =tech_EOE_nuclear_beam
-				
-			}
-			1 = { 
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech9_5
+				1 = {
+					modifier = {
+						factor = 0
+						has_technology = tech_EOE_nuclear_beam
+					}
+					give_technology = { tech = tech_EOE_nuclear_beam message = yes }
 				}
-				set_country_flag = EOE_tech9_5
-				add_research_option = tech_EOE_evolite 
-				
+				1 = {
+					modifier = {
+						factor = 0
+						has_technology = tech_EOE_evolite
+					}
+					give_technology = { tech = tech_EOE_evolite message = yes }
+				}
 			}
+		}
+		else_if = {
+			limit = {
+				OR = {
+					NOT = { has_technology = tech_EOE_bullet_seed }
+					NOT = { has_technology = tech_EOE_razor_leaf }
+					NOT = { has_technology = tech_EOE_double_edge }
+					NOT = { has_technology = tech_EOE_flare_blitz }
+					NOT = { has_technology = tech_EOE_calm_mind }
+					NOT = { has_technology = tech_EOE_fairy_star }
+					NOT = { has_technology = tech_EOE_swift }
+					NOT = { has_technology = tech_EOE_aurora_beam }
+					NOT = { has_technology = tech_EOE_thunder_bolt }
+				}
+			}
+			random_list = {
+				1 = {
+					modifier = {
+						factor = 0
+						has_technology = tech_EOE_bullet_seed
+					}
+					give_technology = { tech = tech_EOE_bullet_seed message = yes }
+				}
+				1 = {
+					modifier = {
+						factor = 0
+						has_technology = tech_EOE_razor_leaf
+					}
+					give_technology = { tech = tech_EOE_razor_leaf message = yes }
+				}
+				1 = {
+					modifier = {
+						factor = 0
+						has_technology = tech_EOE_double_edge
+					}
+					give_technology = { tech = tech_EOE_double_edge message = yes }
+				}
+				1 = {
+					modifier = {
+						factor = 0
+						has_technology = tech_EOE_flare_blitz
+					}
+					give_technology = { tech = tech_EOE_flare_blitz message = yes }
+				}
+				1 = {
+					modifier = {
+						factor = 0
+						has_technology = tech_EOE_calm_mind
+					}
+					give_technology = { tech = tech_EOE_calm_mind message = yes }
+				}
+				1 = {
+					modifier = {
+						factor = 0
+						has_technology = tech_EOE_fairy_star
+					}
+					give_technology = { tech = tech_EOE_fairy_star message = yes }
+				}
+				1 = {
+					modifier = {
+						factor = 0
+						has_technology = tech_EOE_swift
+					}
+					give_technology = { tech = tech_EOE_swift message = yes }
+				}
+				1 = {
+					modifier = {
+						factor = 0
+						has_technology = tech_EOE_aurora_beam
+					}
+					give_technology = { tech = tech_EOE_aurora_beam message = yes }
+				}
+				1 = {
+					modifier = {
+						factor = 0
+						has_technology = tech_EOE_thunder_bolt
+					}
+					give_technology = { tech = tech_EOE_thunder_bolt message = yes }
+				}
+			}
+		}
+		else = {
+			EOE_add_weapon_tuning = { N = 2 }
 		}
 	}
 }
 
+# 中奖：一个7级武器科技的研究选项 + 75%研究进度，没有则 +1 层校准
 EOE_battle_medium_rewards = {
 	optimize_memory
 	owner = {
-		random_list = {
-			1 = { 
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech9_1
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						NOT = { has_technology = tech_EOE_bullet_seed }
+						NOT = { has_country_flag = EOE_wpn_offered_bullet_seed }
+					}
+					AND = {
+						NOT = { has_technology = tech_EOE_razor_leaf }
+						NOT = { has_country_flag = EOE_wpn_offered_razor_leaf }
+					}
+					AND = {
+						NOT = { has_technology = tech_EOE_double_edge }
+						NOT = { has_country_flag = EOE_wpn_offered_double_edge }
+					}
+					AND = {
+						NOT = { has_technology = tech_EOE_flare_blitz }
+						NOT = { has_country_flag = EOE_wpn_offered_flare_blitz }
+					}
+					AND = {
+						NOT = { has_technology = tech_EOE_calm_mind }
+						NOT = { has_country_flag = EOE_wpn_offered_calm_mind }
+					}
+					AND = {
+						NOT = { has_technology = tech_EOE_fairy_star }
+						NOT = { has_country_flag = EOE_wpn_offered_fairy_star }
+					}
+					AND = {
+						NOT = { has_technology = tech_EOE_swift }
+						NOT = { has_country_flag = EOE_wpn_offered_swift }
+					}
+					AND = {
+						NOT = { has_technology = tech_EOE_aurora_beam }
+						NOT = { has_country_flag = EOE_wpn_offered_aurora_beam }
+					}
+					AND = {
+						NOT = { has_technology = tech_EOE_thunder_bolt }
+						NOT = { has_country_flag = EOE_wpn_offered_thunder_bolt }
+					}
 				}
-				set_country_flag = EOE_tech9_1
-				add_research_option = tech_EOE_nuclear_star 
-				
 			}
-			1 = { 
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech9_2
+			random_list = {
+				1 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_technology = tech_EOE_bullet_seed
+							has_country_flag = EOE_wpn_offered_bullet_seed
+						}
+					}
+					set_timed_country_flag = { flag = EOE_wpn_offered_bullet_seed days = 1 }
+					add_research_option = tech_EOE_bullet_seed
+					add_tech_progress = { tech = tech_EOE_bullet_seed progress = 0.75 }
 				}
-				set_country_flag = EOE_tech9_2
-				add_research_option = tech_EOE_radioactive_acid
-				
-			}
-			1 = { 
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech9_3
+				1 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_technology = tech_EOE_razor_leaf
+							has_country_flag = EOE_wpn_offered_razor_leaf
+						}
+					}
+					set_timed_country_flag = { flag = EOE_wpn_offered_razor_leaf days = 1 }
+					add_research_option = tech_EOE_razor_leaf
+					add_tech_progress = { tech = tech_EOE_razor_leaf progress = 0.75 }
 				}
-				set_country_flag = EOE_tech9_3
-				add_research_option = tech_EOE_fairy_beam 
-			}
-			1 = { 
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech9_4
+				1 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_technology = tech_EOE_double_edge
+							has_country_flag = EOE_wpn_offered_double_edge
+						}
+					}
+					set_timed_country_flag = { flag = EOE_wpn_offered_double_edge days = 1 }
+					add_research_option = tech_EOE_double_edge
+					add_tech_progress = { tech = tech_EOE_double_edge progress = 0.75 }
 				}
-				set_country_flag = EOE_tech9_4
-				add_research_option =tech_EOE_nuclear_beam
-				
-			}
-			1 = { 
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech9_5
+				1 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_technology = tech_EOE_flare_blitz
+							has_country_flag = EOE_wpn_offered_flare_blitz
+						}
+					}
+					set_timed_country_flag = { flag = EOE_wpn_offered_flare_blitz days = 1 }
+					add_research_option = tech_EOE_flare_blitz
+					add_tech_progress = { tech = tech_EOE_flare_blitz progress = 0.75 }
 				}
-				set_country_flag = EOE_tech9_5
-				add_research_option = tech_EOE_evolite 
-				
-			}
-			5 = {
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech7_1
+				1 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_technology = tech_EOE_calm_mind
+							has_country_flag = EOE_wpn_offered_calm_mind
+						}
+					}
+					set_timed_country_flag = { flag = EOE_wpn_offered_calm_mind days = 1 }
+					add_research_option = tech_EOE_calm_mind
+					add_tech_progress = { tech = tech_EOE_calm_mind progress = 0.75 }
 				}
-				set_country_flag = EOE_tech7_1
-				add_research_option = tech_EOE_bullet_seed
-				
-			}
-			5 = {
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech7_2
+				1 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_technology = tech_EOE_fairy_star
+							has_country_flag = EOE_wpn_offered_fairy_star
+						}
+					}
+					set_timed_country_flag = { flag = EOE_wpn_offered_fairy_star days = 1 }
+					add_research_option = tech_EOE_fairy_star
+					add_tech_progress = { tech = tech_EOE_fairy_star progress = 0.75 }
 				}
-				set_country_flag = EOE_tech7_2
-				add_research_option = tech_EOE_razor_leaf 
-				
-			}
-			5 = {
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech7_3
+				1 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_technology = tech_EOE_swift
+							has_country_flag = EOE_wpn_offered_swift
+						}
+					}
+					set_timed_country_flag = { flag = EOE_wpn_offered_swift days = 1 }
+					add_research_option = tech_EOE_swift
+					add_tech_progress = { tech = tech_EOE_swift progress = 0.75 }
 				}
-				set_country_flag = EOE_tech7_3
-				add_research_option = tech_EOE_double_edge 
-				
-			}
-			5 = {
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech7_4
+				1 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_technology = tech_EOE_aurora_beam
+							has_country_flag = EOE_wpn_offered_aurora_beam
+						}
+					}
+					set_timed_country_flag = { flag = EOE_wpn_offered_aurora_beam days = 1 }
+					add_research_option = tech_EOE_aurora_beam
+					add_tech_progress = { tech = tech_EOE_aurora_beam progress = 0.75 }
 				}
-				set_country_flag = EOE_tech7_4
-				add_research_option = tech_EOE_flare_blitz
-				
-			}
-			5 = {
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech7_5
+				1 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_technology = tech_EOE_thunder_bolt
+							has_country_flag = EOE_wpn_offered_thunder_bolt
+						}
+					}
+					set_timed_country_flag = { flag = EOE_wpn_offered_thunder_bolt days = 1 }
+					add_research_option = tech_EOE_thunder_bolt
+					add_tech_progress = { tech = tech_EOE_thunder_bolt progress = 0.75 }
 				}
-				set_country_flag = EOE_tech7_5
-				add_research_option = tech_EOE_calm_mind
-				
-			}
-			5 = {
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech7_6
-				}
-				set_country_flag = EOE_tech7_6
-				add_research_option = tech_EOE_fairy_star
-				
-			}
-			5 = {
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech7_7
-				}
-				set_country_flag = EOE_tech7_7
-				add_research_option = tech_EOE_swift 
-				
-			}
-			5 = {
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech7_8
-				}
-				set_country_flag = EOE_tech7_8
-				add_research_option = tech_EOE_aurora_beam
-				
-			}
-			5 = {
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech7_9
-				}
-				set_country_flag = EOE_tech7_9
-				add_research_option = tech_EOE_thunder_bolt 
-				
 			}
 		}
+		else = {
+			EOE_add_weapon_tuning = { N = 1 }
+		}
 	}
-	
 }
+
+# 小奖：一个7级武器科技的研究选项 + 50%研究进度，没有则 +1 层校准
 EOE_battle_small_rewards = {
 	optimize_memory
 	owner = {
-		random_list = {
-			5 = {
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech7_1
+		if = {
+			limit = {
+				OR = {
+					AND = {
+						NOT = { has_technology = tech_EOE_bullet_seed }
+						NOT = { has_country_flag = EOE_wpn_offered_bullet_seed }
+					}
+					AND = {
+						NOT = { has_technology = tech_EOE_razor_leaf }
+						NOT = { has_country_flag = EOE_wpn_offered_razor_leaf }
+					}
+					AND = {
+						NOT = { has_technology = tech_EOE_double_edge }
+						NOT = { has_country_flag = EOE_wpn_offered_double_edge }
+					}
+					AND = {
+						NOT = { has_technology = tech_EOE_flare_blitz }
+						NOT = { has_country_flag = EOE_wpn_offered_flare_blitz }
+					}
+					AND = {
+						NOT = { has_technology = tech_EOE_calm_mind }
+						NOT = { has_country_flag = EOE_wpn_offered_calm_mind }
+					}
+					AND = {
+						NOT = { has_technology = tech_EOE_fairy_star }
+						NOT = { has_country_flag = EOE_wpn_offered_fairy_star }
+					}
+					AND = {
+						NOT = { has_technology = tech_EOE_swift }
+						NOT = { has_country_flag = EOE_wpn_offered_swift }
+					}
+					AND = {
+						NOT = { has_technology = tech_EOE_aurora_beam }
+						NOT = { has_country_flag = EOE_wpn_offered_aurora_beam }
+					}
+					AND = {
+						NOT = { has_technology = tech_EOE_thunder_bolt }
+						NOT = { has_country_flag = EOE_wpn_offered_thunder_bolt }
+					}
 				}
-				set_country_flag = EOE_tech7_1
-				add_research_option = tech_EOE_bullet_seed
-				
 			}
-			5 = {
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech7_2
+			random_list = {
+				1 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_technology = tech_EOE_bullet_seed
+							has_country_flag = EOE_wpn_offered_bullet_seed
+						}
+					}
+					set_timed_country_flag = { flag = EOE_wpn_offered_bullet_seed days = 1 }
+					add_research_option = tech_EOE_bullet_seed
+					add_tech_progress = { tech = tech_EOE_bullet_seed progress = 0.5 }
 				}
-				set_country_flag = EOE_tech7_2
-				add_research_option = tech_EOE_razor_leaf 
-				
-			}
-			5 = {
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech7_3
+				1 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_technology = tech_EOE_razor_leaf
+							has_country_flag = EOE_wpn_offered_razor_leaf
+						}
+					}
+					set_timed_country_flag = { flag = EOE_wpn_offered_razor_leaf days = 1 }
+					add_research_option = tech_EOE_razor_leaf
+					add_tech_progress = { tech = tech_EOE_razor_leaf progress = 0.5 }
 				}
-				set_country_flag = EOE_tech7_3
-				add_research_option = tech_EOE_double_edge 
-				
-			}
-			5 = {
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech7_4
+				1 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_technology = tech_EOE_double_edge
+							has_country_flag = EOE_wpn_offered_double_edge
+						}
+					}
+					set_timed_country_flag = { flag = EOE_wpn_offered_double_edge days = 1 }
+					add_research_option = tech_EOE_double_edge
+					add_tech_progress = { tech = tech_EOE_double_edge progress = 0.5 }
 				}
-				set_country_flag = EOE_tech7_4
-				add_research_option = tech_EOE_flare_blitz
-				
-			}
-			5 = {
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech7_5
+				1 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_technology = tech_EOE_flare_blitz
+							has_country_flag = EOE_wpn_offered_flare_blitz
+						}
+					}
+					set_timed_country_flag = { flag = EOE_wpn_offered_flare_blitz days = 1 }
+					add_research_option = tech_EOE_flare_blitz
+					add_tech_progress = { tech = tech_EOE_flare_blitz progress = 0.5 }
 				}
-				set_country_flag = EOE_tech7_5
-				add_research_option = tech_EOE_calm_mind
-				
-			}
-			5 = {
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech7_6
+				1 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_technology = tech_EOE_calm_mind
+							has_country_flag = EOE_wpn_offered_calm_mind
+						}
+					}
+					set_timed_country_flag = { flag = EOE_wpn_offered_calm_mind days = 1 }
+					add_research_option = tech_EOE_calm_mind
+					add_tech_progress = { tech = tech_EOE_calm_mind progress = 0.5 }
 				}
-				set_country_flag = EOE_tech7_6
-				add_research_option = tech_EOE_fairy_star
-			
-			}
-			5 = {
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech7_7
+				1 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_technology = tech_EOE_fairy_star
+							has_country_flag = EOE_wpn_offered_fairy_star
+						}
+					}
+					set_timed_country_flag = { flag = EOE_wpn_offered_fairy_star days = 1 }
+					add_research_option = tech_EOE_fairy_star
+					add_tech_progress = { tech = tech_EOE_fairy_star progress = 0.5 }
 				}
-				set_country_flag = EOE_tech7_7
-				add_research_option = tech_EOE_swift 
-				
-			}
-			5 = {
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech7_8
+				1 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_technology = tech_EOE_swift
+							has_country_flag = EOE_wpn_offered_swift
+						}
+					}
+					set_timed_country_flag = { flag = EOE_wpn_offered_swift days = 1 }
+					add_research_option = tech_EOE_swift
+					add_tech_progress = { tech = tech_EOE_swift progress = 0.5 }
 				}
-				set_country_flag = EOE_tech7_8
-				add_research_option = tech_EOE_aurora_beam
-				
-			}
-			5 = {
-				modifier = {
-					factor = 0
-					has_country_flag = EOE_tech7_9
+				1 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_technology = tech_EOE_aurora_beam
+							has_country_flag = EOE_wpn_offered_aurora_beam
+						}
+					}
+					set_timed_country_flag = { flag = EOE_wpn_offered_aurora_beam days = 1 }
+					add_research_option = tech_EOE_aurora_beam
+					add_tech_progress = { tech = tech_EOE_aurora_beam progress = 0.5 }
 				}
-				set_country_flag = EOE_tech7_9
-				add_research_option = tech_EOE_thunder_bolt 
-				
+				1 = {
+					modifier = {
+						factor = 0
+						OR = {
+							has_technology = tech_EOE_thunder_bolt
+							has_country_flag = EOE_wpn_offered_thunder_bolt
+						}
+					}
+					set_timed_country_flag = { flag = EOE_wpn_offered_thunder_bolt days = 1 }
+					add_research_option = tech_EOE_thunder_bolt
+					add_tech_progress = { tech = tech_EOE_thunder_bolt progress = 0.5 }
+				}
 			}
 		}
+		else = {
+			EOE_add_weapon_tuning = { N = 1 }
+		}
+	}
+}
+
+# 灵能武器校准：每层舰船武器伤害+3%，最多10层；满层后每溢出一层改发1000 sr_zro
+# 作用域：country
+EOE_add_weapon_tuning = {
+	change_variable = { which = EOE_weapon_tuning_stacks value = $N$ }
+	if = {
+		limit = {
+			check_variable = { which = EOE_weapon_tuning_stacks value > 10 }
+		}
+		set_variable = { which = EOE_weapon_tuning_overflow value = EOE_weapon_tuning_stacks }
+		change_variable = { which = EOE_weapon_tuning_overflow value = -10 }
+		multiply_variable = { which = EOE_weapon_tuning_overflow value = 1000 }
+		add_resource = {
+			sr_zro = 1
+			mult = EOE_weapon_tuning_overflow
+		}
+		set_variable = { which = EOE_weapon_tuning_stacks value = 10 }
+	}
+	if = {
+		limit = { has_modifier = EOE_weapon_tuning }
+		remove_modifier = EOE_weapon_tuning
+	}
+	add_modifier = {
+		modifier = EOE_weapon_tuning
+		days = -1
+		multiplier = EOE_weapon_tuning_stacks
 	}
 }
 

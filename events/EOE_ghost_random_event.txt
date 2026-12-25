@@ -2117,6 +2117,9 @@ ship_event = {
 	option = {
 		#种子机枪
 		name = EOE_ghost.25.a
+		trigger = {
+			owner = { NOT = { has_technology = tech_EOE_bullet_seed } }
+		}
 		allow = {
 			owner = {
 				resource_stockpile_compare = {
@@ -2144,6 +2147,9 @@ ship_event = {
 	option = {
 		#十万伏特
 		name = EOE_ghost.25.b
+		trigger = {
+			owner = { NOT = { has_technology = tech_EOE_thunder_bolt } }
+		}
 		allow = {
 			owner = {
 				resource_stockpile_compare = {
@@ -2171,6 +2177,9 @@ ship_event = {
 	option = {
 		#飞叶快刀
 		name = EOE_ghost.25.c
+		trigger = {
+			owner = { NOT = { has_technology = tech_EOE_razor_leaf } }
+		}
 		allow = {
 			owner = {
 				resource_stockpile_compare = {
@@ -2198,6 +2207,9 @@ ship_event = {
 	option = {
 		#极光束
 		name = EOE_ghost.25.d
+		trigger = {
+			owner = { NOT = { has_technology = tech_EOE_aurora_beam } }
+		}
 		allow = {
 			owner = {
 				resource_stockpile_compare = {
@@ -2225,6 +2237,9 @@ ship_event = {
 	option = {
 		#进化奇石
 		name = EOE_ghost.25.e
+		trigger = {
+			owner = { NOT = { has_technology = tech_EOE_evolite } }
+		}
 		allow = {
 			owner = {
 				resource_stockpile_compare = {

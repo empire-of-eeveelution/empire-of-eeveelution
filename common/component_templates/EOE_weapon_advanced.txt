@@ -245,8 +245,8 @@ weapon_component_template = {
 			from = {
 				if = {
 					limit = { has_hp_percentage >= 0.6 }
+					repair_amount = -100
 				}
-				repair_amount = -100
 			}
 		}
 		custom_tooltip = double_edge_effect
@@ -305,8 +305,8 @@ weapon_component_template = {
 			from = {
 				if = {
 					limit = { has_hp_percentage >= 0.6 }
+					repair_amount = -300
 				}
-				repair_amount = -300
 			}
 			if = {
 				limit = { has_shield_percentage <= 0.5 }

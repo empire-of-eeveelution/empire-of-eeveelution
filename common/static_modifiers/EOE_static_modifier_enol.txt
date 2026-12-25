@@ -152,3 +152,10 @@ EOE_necrozma_research = {
     icon_frame = 1
     icon = "gfx/interface/icons/planet_modifiers/pm_planet_from_space.dds"
 }
+
+# 捉鬼事件链武器奖励溢出时的补偿，按层数用 multiplier 叠加（最多10层）
+EOE_weapon_tuning = {
+    ship_weapon_damage = 0.03
+    icon_frame = 1
+    icon = "gfx/interface/icons/planet_modifiers/pm_planet_from_space.dds"
+}

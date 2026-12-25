@@ -639,9 +639,8 @@ tech_EOE_Reshiram_weapon = {
 	area = society
 	tier = 6
 	category = { biology }
-	weight = 5
+	weight = 60 # 龙之波动/交错火焰的直接升级
 	prerequisites = { "tech_EOE_Reshiram" }
-	is_rare = yes
 	weight_modifier = {
 		modifier = {
 			factor = 0
@@ -676,7 +675,6 @@ tech_EOE_Reshiram_weapon = {
 			has_origin = origin_lotus_hezi_start
 		}
 		is_ai = no
-		always = no
 	}
 	ai_weight = {
 		weight = 0
@@ -688,9 +686,8 @@ tech_EOE_Latias_weapon = {
 	area = society
 	tier = 6
 	category = { biology }
-	weight = 5
+	weight = 60 # 龙之波动/交错火焰的直接升级
 	prerequisites = { "tech_EOE_Latias" }
-	is_rare = yes
 	weight_modifier = {
 		modifier = {
 			factor = 0
@@ -725,7 +722,6 @@ tech_EOE_Latias_weapon = {
 			has_origin = origin_lotus_hezi_start
 		}
 		is_ai = no
-		always = no
 	}
 	ai_weight = {
 		weight = 0

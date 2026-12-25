@@ -1752,6 +1752,7 @@ weapon_component_template = { #T槽 交叉火
 
 	prerequisites = { "tech_EOE_fusion_flare" } #"tech_EOE_Reshiram_weapon"
 	component_set = "EOE_fusion_flare"
+	upgrades_to = "EOE_Blue_Flare"
 	projectile_gfx = "tachyon_lance"
 	tags = {  weapon_type_energy weapon_role_artillery t_slot }
 	ai_tags = { weapon_role_artillery artillery }
@@ -1848,6 +1849,68 @@ weapon_component_template = { #T槽 青炎
 	}
 }
 
+weapon_component_template = { #T槽 V热焰
+	key = "EOE_V_fire"
+	size = titanic
+	type = instant
+	icon = "GFX_EOE_V_fire"
+	icon_frame = 1
+	prerequisites = { "tech_EOE_V_fire" }
+	component_set = "EOE_V_fire"
+	projectile_gfx = "tachyon_lance"
+	tags = {  weapon_type_energy weapon_role_artillery t_slot }
+	ai_tags = { weapon_role_artillery artillery }
+	ai_tag_weight = 100
+	resources = {
+		category = pokemon_ships
+		cost = {
+			food = 800
+			exotic_gases = 16
+			alloys = 405
+		}
+		upkeep = {
+			food = 4
+		}
+	}
+	power = -300
+	#每日伤害约325（青焰的1.3倍），代价是命中后自身反噬
+	damage = {
+		min = 1919
+		max = 11451
+	}
+	windup = {
+		min = 41
+		max = 114
+		}
+	total_fire_time = 98
+	range = 300
+	accuracy = 0.85
+	tracking = 0.5
+	hull_damage = 1.5
+	shield_damage = 1
+	armor_damage = 1.5
+	shield_penetration = 0
+	armor_penetration = 0
+	size_restriction = { EOE_Reshiram }
+	on_hit = {
+		hidden_effect = {
+			from = {
+				if = {
+					limit = { has_modifier = EOE_V_fire_recoil }
+					remove_modifier = EOE_V_fire_recoil
+				}
+				add_modifier = {
+					modifier = EOE_V_fire_recoil
+					days = 15
+				}
+			}
+		}
+		custom_tooltip = "EOE_V_fire_EFFECT"
+	}
+	ai_weight = {
+		weight = 0
+	}
+}
 weapon_component_template = { #T槽 火Z
 	key = "EOE_inferno_overdrive"
 	size = titanic
@@ -1919,6 +1982,7 @@ weapon_component_template = { #X槽 龙波
 	
 	prerequisites = { "tech_EOE_dragon_pulse" }
 	component_set = "EOE_dragon_pulse"
+	upgrades_to = "EOE_Draco_Meteor"
 	projectile_gfx = "dragon_wing_weapon"
 	tags = { weapon_type_energy weapon_role_artillery x_slot }
 	ai_tags = { weapon_role_artillery artillery }
@@ -2017,7 +2081,7 @@ weapon_component_template = { #X槽 龙威
 	#color = { 0.1 1.0 0.1 1 }
 	
 	prerequisites = { "tech_EOE_dragon_energy" }
-	component_set = "EOE_dragon_pulse"
+	component_set = "EOE_dragon_energy"
 	projectile_gfx = "dragon_wing_weapon"
 	tags = { weapon_type_energy weapon_role_artillery x_slot }
 	ai_tags = { weapon_role_artillery artillery }
@@ -2042,7 +2106,7 @@ weapon_component_template = { #X槽 龙威
 		min = 114
 		max = 191
 	}
-	total_fire_time = 91
+	total_fire_time = 142 #满血基准每日伤害164，随自身船体值浮动
 	range = 250
 	accuracy = 1
 	tracking = 0
@@ -2052,6 +2116,30 @@ weapon_component_template = { #X槽 龙威
 	shield_penetration = 0
 	armor_penetration = 0
 	size_restriction = { EOE_Latias }
+	#体力越低威力越低：以50%船体为轴对称（伤害乘区）
+	triggered_ship_modifier = {
+		potential = { has_hp_percentage >= 0.75 }
+		ship_weapon_damage = 0.3
+	}
+	triggered_ship_modifier = {
+		potential = {
+			has_hp_percentage >= 0.5
+			has_hp_percentage < 0.75
+		}
+		ship_weapon_damage = 0.1
+	}
+	triggered_ship_modifier = {
+		potential = {
+			has_hp_percentage >= 0.25
+			has_hp_percentage < 0.5
+		}
+		ship_weapon_damage = -0.1
+	}
+	triggered_ship_modifier = {
+		potential = { has_hp_percentage < 0.25 }
+		ship_weapon_damage = -0.3
+	}
+	custom_tooltip = "EOE_dragon_energy_EFFECT"
 	ai_weight = {
 		weight = 0
 	}
@@ -2067,7 +2155,7 @@ weapon_component_template = { #X槽 龙Z
 	#color = { 0.1 1.0 0.1 1 }
 	
 	prerequisites = { "tech_EOE_devastating_drake" }
-	component_set = "EOE_dragon_pulse"
+	component_set = "EOE_devastating_drake"
 	projectile_gfx = "dragon_wing_weapon"
 	tags = { weapon_type_energy weapon_role_artillery x_slot }
 	ai_tags = { weapon_role_artillery artillery }

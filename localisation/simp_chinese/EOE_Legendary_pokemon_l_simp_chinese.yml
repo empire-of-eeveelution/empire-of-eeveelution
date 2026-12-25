@@ -363,9 +363,9 @@ tech_EOE_protect:0"守住"
 tech_EOE_protect_desc:0"这些实验性的灵能器官可以在战舰上培养，作为防御装备。对灵能力场的深入研究让这些器官能为中型舰船提供防护。"
 tech_EOE_V_fire:0"Ｖ热焰"
 tech_EOE_V_fire_desc:0"基于同名宝可梦招式研发，这个器官能够制造出『V』字形的超高温度火焰冲击。"
-tech_EOE_Reshiram_weapon:0"巨兽级进攻型器官"
+tech_EOE_Reshiram_weapon:0 "青焰"
 tech_EOE_Reshiram_weapon_desc:0"这些实验性的灵能器官可以在战舰上培养，作为进攻性武器。对灵能生物科技的深入研究让这些器官有毁灭性的威力。"
-tech_EOE_Latias_weapon:0"大功率进攻型器官"
+tech_EOE_Latias_weapon:0 "龙星群"
 tech_EOE_Latias_weapon_desc:0"这些实验性的灵能器官可以在战舰上培养，作为进攻性武器。更进一步的灵能生物科技让这些器官能发射堪比战列舰主炮的攻击。"
 
 
@@ -376,3 +376,9 @@ tech_EOE_fusion_flare:0"巨兽级进攻型器官"
 tech_EOE_fusion_flare_desc:0"这些实验性的灵能器官可以在战舰上培养，作为进攻性武器。对灵能生物科技的深入研究让这些器官有毁灭性的威力。"
 
 
+
+#### 神兽武器收尾（巨龙威能/Ｖ热焰）
+ EOE_dragon_energy_EFFECT:0 "§Y龙之怒§!：威力随自身船体值变化。\n船体≥75%：舰船武器伤害§G+30%§!\n船体50%~75%：舰船武器伤害§G+10%§!\n船体25%~50%：舰船武器伤害§R-10%§!\n船体<25%：舰船武器伤害§R-30%§!\n§H该效果作用于整艘舰船的所有武器。§!"
+ EOE_V_fire_EFFECT:0 "命中目标后，自身受到十五天的“§RV热焰反噬§!”效果影响。\n\n§RV热焰反噬§!：护盾值与装甲值§R-25%§!，速度§R-50%§!，闪避§R-20§!。"
+ EOE_V_fire_recoil:0 "§RV热焰反噬§!"
+ EOE_V_fire_recoil_desc:0 "发射Ｖ热焰的巨大负荷让舰船的防御与机动大幅下降。"
