@@ -362,6 +362,18 @@ weapon_component_template = {
 	chain_damage = { min = 14   max = 37 }
 	chain_range = 8
 	chain_count = 2
+	on_hit = {
+		hidden_effect = {
+			random = {
+				chance = 0.1
+				add_modifier = {
+					modifier = thunder_bolt_on_hit
+					days = 3
+				}
+			}
+		}
+		custom_tooltip = thunder_bolt_effect
+	}
 	resources = {
 		category = pokemon_ships
 		cost = {
