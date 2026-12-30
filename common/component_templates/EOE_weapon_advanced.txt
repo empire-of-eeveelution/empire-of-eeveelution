@@ -164,8 +164,8 @@ weapon_component_template = {
 	ai_tag_weight = 2
 	#upgrades_to = EOE_tempest_2 
 	damage = {
-		min = 17
-		max = 25
+		min = 27
+		max = 67
 	}
 	windup = {
 		min = 2
@@ -529,7 +529,7 @@ weapon_component_template = {
 		min = 30
 		max = 50
 	}
-	total_fire_time = 120
+	total_fire_time = 100
 	range = 180
 	accuracy = 0.5
 	tracking = 1
@@ -712,7 +712,7 @@ weapon_component_template = {
 	
 	icon = "GFX_EOE_nuclear_star"
 	icon_frame = 1
-	power = -152
+	power = -88
 	prerequisites = { "tech_EOE_nuclear_star" }
 	component_set = "EOE_nuclear_star"
 	projectile_gfx = "xray_laser_l"
@@ -721,22 +721,22 @@ weapon_component_template = {
 	ai_tag_weight = 2
 	#upgrades_to = EOE_tempest_2 
 	damage = {
-		min = 120
+		min = 220
 		max = 600
 	}
 	windup = {
-		min = 15
-		max = 27
+		min = 27
+		max = 40
 	}
-	total_fire_time = 80
-	range = 150
-	accuracy = 0.7
+	total_fire_time = 105
+	range = 120
+	accuracy = 0.8
 	tracking = 1
 	hull_damage = 1
 	shield_damage = 1
 	armor_damage = 1.25
 	shield_penetration = 1
-	armor_penetration = 0
+	armor_penetration = 0.25
 	on_hit = {
 		hidden_effect = {
 			add_modifier = {
@@ -782,14 +782,14 @@ weapon_component_template = {
 	ai_tag_weight = 2
 	#upgrades_to = EOE_tempest_2 
 	damage = {
-		min = 5000
-		max = 10000
+		min = 1000
+		max = 4200
 	}
 	windup = {
-		min = 250
-		max = 750
+		min = 100
+		max = 110
 	}
-	total_fire_time = 250
+	total_fire_time = 175
 	range = 200
 	accuracy = 0.9
 	tracking = 0.1
@@ -799,8 +799,8 @@ weapon_component_template = {
 	shield_penetration = 0
 	armor_penetration = 0
 	size_damage_factor = 0.01
-	collateral_damage = { min = 2500   max = 5000 }
-	collateral_range = 20
+	collateral_damage = { min = 200   max = 1000 }
+	collateral_range = 25
 	resources = {
 		category = pokemon_ships
 		cost = {
@@ -834,14 +834,14 @@ weapon_component_template = {
 	ai_tag_weight = 2
 	#upgrades_to = EOE_tempest_2 
 	damage = {
-		min = 20000
-		max = 50000
+		min = 10000
+		max = 20000
 	}
 	windup = {
-		min = 500
-		max = 1000
+		min = 220
+		max = 330
 	}
-	total_fire_time = 850
+	total_fire_time = 300
 	range = 250
 	accuracy = 0.85
 	tracking = 0.1
@@ -851,8 +851,8 @@ weapon_component_template = {
 	shield_penetration = 0
 	armor_penetration = 0
 	size_damage_factor = 0.01
-	collateral_damage = { min = 10000   max = 20000 }
-	collateral_range = 30
+	collateral_damage = { min = 1000   max = 5000 }
+	collateral_range = 50
 	modifier = {
 		ships_upkeep_mult = 0.5
 		ships_energy_upkeep_mult = 1
@@ -900,6 +900,7 @@ utility_component_template = {
 			is_ship_size = corvette
 			is_ship_size = frigate
 			is_ship_size = destroyer
+			is_ship_size = EOE_mew
 		}
 	}
 	ship_modifier = {
